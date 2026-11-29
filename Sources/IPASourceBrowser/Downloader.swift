@@ -110,9 +110,9 @@ final class FolderPickerPresenter: NSObject, UIDocumentPickerDelegate {
 /// described for the environment the app currently runs in.
 var defaultDownloadsLocationDescription: String {
     if isRunningInLiveContainer {
-        return "本应用在 LiveContainer 里的数据文件夹 > Documents > Downloads（在「文件」App 里打开 LiveContainer，再进本应用的数据文件夹就能找到）"
+        return String(localized: "本应用在 LiveContainer 里的数据文件夹 > Documents > Downloads（在「文件」App 里打开 LiveContainer，再进本应用的数据文件夹就能找到）")
     }
-    return "文件 > 我的 iPhone > IPA 源商店 > Downloads"
+    return String(localized: "文件 > 我的 iPhone > IPA 源商店 > Downloads")
 }
 
 /// Remembers the folder the user picked inside the Files app (normally "Downloads")
@@ -192,7 +192,7 @@ final class IPADownloader: NSObject, ObservableObject, URLSessionDownloadDelegat
         progress = 0
         errorText = nil
         savedFileURL = nil
-        statusText = "正在下载…"
+        statusText = String(localized: "正在下载…")
 
         let configuration = URLSessionConfiguration.default
         session = URLSession(configuration: configuration, delegate: self, delegateQueue: .main)
@@ -216,7 +216,7 @@ final class IPADownloader: NSObject, ObservableObject, URLSessionDownloadDelegat
         if totalBytesExpectedToWrite > 0 {
             progress = Double(totalBytesWritten) / Double(totalBytesExpectedToWrite)
         }
-        statusText = "正在下载 \(formatBytes(totalBytesWritten)) / \(formatBytes(totalBytesExpectedToWrite))"
+        statusText = String(localized: "正在下载 \(formatBytes(totalBytesWritten)) / \(formatBytes(totalBytesExpectedToWrite))")
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask,
@@ -226,7 +226,7 @@ final class IPADownloader: NSObject, ObservableObject, URLSessionDownloadDelegat
             if let http = downloadTask.response as? HTTPURLResponse,
                !(200...299).contains(http.statusCode) {
                 throw NSError(domain: "Download", code: http.statusCode,
-                              userInfo: [NSLocalizedDescriptionKey: "服务器返回 \(http.statusCode)"])
+                              userInfo: [NSLocalizedDescriptionKey: String(localized: "服务器返回 \(http.statusCode)")])
             }
 
             var usedCustomFolder = false
@@ -254,8 +254,8 @@ final class IPADownloader: NSObject, ObservableObject, URLSessionDownloadDelegat
             savedFileURL = destination
             savedIntoCustomFolder = usedCustomFolder
             statusText = usedCustomFolder
-                ? "已保存到「文件」App 的所选目录"
-                : "已保存到默认 Downloads 文件夹"
+                ? String(localized: "已保存到「文件」App 的所选目录")
+                : String(localized: "已保存到默认 Downloads 文件夹")
         } catch {
             errorText = error.localizedDescription
             statusText = nil

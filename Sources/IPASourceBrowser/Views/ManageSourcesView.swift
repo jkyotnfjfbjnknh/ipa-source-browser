@@ -22,7 +22,7 @@ struct ManageSourcesView: View {
                     } label: {
                         HStack {
                             if isAdding { ProgressView() }
-                            Text(isAdding ? "正在拉取验证…" : "添加源")
+                            Text(isAdding ? String(localized: "正在拉取验证…") : String(localized: "添加源"))
                         }
                     }
                     .disabled(newURL.trimmingCharacters(in: .whitespaces).isEmpty || isAdding)
@@ -84,7 +84,7 @@ struct ManageSourcesView: View {
                 Section {
                     let _ = folderVersion
                     if let name = DownloadsFolderManager.shared.customFolderName {
-                        LabeledContent("当前下载目录", value: "文件 App · \(name)")
+                        LabeledContent("当前下载目录", value: String(localized: "文件 App · \(name)"))
                         Button("更改下载目录") { pickDownloadsFolder() }
                         Button("恢复默认目录", role: .destructive) {
                             DownloadsFolderManager.shared.clearBookmark()

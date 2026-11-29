@@ -95,7 +95,7 @@ struct AppDetailView: View {
             if downloader.isDownloading {
                 ProgressView(value: downloader.progress)
                 HStack {
-                    Text(downloader.statusText ?? "正在下载…").font(.footnote).foregroundStyle(.secondary)
+                    Text(downloader.statusText ?? String(localized: "正在下载…")).font(.footnote).foregroundStyle(.secondary)
                     Spacer()
                     Button("取消", role: .destructive) { downloader.cancel() }
                         .font(.footnote)
@@ -135,10 +135,14 @@ struct AppDetailView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                        Text(downloader.savedIntoCustomFolder
-                             ? "已保存到「文件」App 的所选目录：\(saved.lastPathComponent)"
-                             : "已保存到 \(defaultDownloadsLocationDescription)")
-                            .font(.footnote)
+                        Group {
+                            if downloader.savedIntoCustomFolder {
+                                Text("已保存到「文件」App 的所选目录：\(saved.lastPathComponent)")
+                            } else {
+                                Text("已保存到 \(defaultDownloadsLocationDescription)")
+                            }
+                        }
+                        .font(.footnote)
                     }
                     Button {
                         shareSavedFile(saved)
@@ -177,7 +181,7 @@ struct AppDetailView: View {
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
-    private func infoItem(title: String, value: String) -> some View {
+    private func infoItem(title: LocalizedStringKey, value: String) -> some View {
         VStack(spacing: 2) {
             Text(title).font(.caption).foregroundStyle(.secondary)
             Text(value).font(.subheadline.weight(.medium)).lineLimit(1)
@@ -234,7 +238,7 @@ struct AppDetailView: View {
         }
     }
 
-    private func section<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func section<Content: View>(title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title).font(.title3.bold())
             content()

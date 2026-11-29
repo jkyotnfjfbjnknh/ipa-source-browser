@@ -137,18 +137,18 @@ struct ContentView: View {
     }
 
     private func headerSubtitle(for loaded: LoadedSource) -> String {
-        if loaded.isLoading { return "正在刷新…" }
+        if loaded.isLoading { return String(localized: "正在刷新…") }
         if let source = loaded.source {
-            var text = "\(filteredApps(in: source).count) 个应用"
+            var text = String(localized: "\(filteredApps(in: source).count) 个应用")
             if let fetchedAt = loaded.lastFetchedAt {
                 let formatter = DateFormatter()
-                formatter.dateFormat = "M月d日 HH:mm"
-                text += " · 缓存于 \(formatter.string(from: fetchedAt))"
+                formatter.setLocalizedDateFormatFromTemplate("MMMd HH:mm")
+                text += String(localized: " · 缓存于 \(formatter.string(from: fetchedAt))")
             }
             return text
         }
-        if loaded.errorMessage != nil { return "拉取失败，展开看详情" }
-        return "尚未拉取"
+        if loaded.errorMessage != nil { return String(localized: "拉取失败，展开看详情") }
+        return String(localized: "尚未拉取")
     }
 
     @ViewBuilder
@@ -161,9 +161,15 @@ struct ContentView: View {
             }
             let apps = filteredApps(in: source)
             if apps.isEmpty {
-                Text(searchText.isEmpty ? "这个源里暂时没有应用" : "没有匹配「\(searchText)」的应用")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Group {
+                    if searchText.isEmpty {
+                        Text("这个源里暂时没有应用")
+                    } else {
+                        Text("没有匹配「\(searchText)」的应用")
+                    }
+                }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
             } else {
                 ForEach(apps) { app in
                     NavigationLink {

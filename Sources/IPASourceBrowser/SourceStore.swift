@@ -65,7 +65,7 @@ final class SourceStore: ObservableObject {
         let (data, response) = try await URLSession.shared.data(for: request)
         if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
             throw NSError(domain: "SourceFetch", code: http.statusCode,
-                          userInfo: [NSLocalizedDescriptionKey: "服务器返回 \(http.statusCode)"])
+                          userInfo: [NSLocalizedDescriptionKey: String(localized: "服务器返回 \(http.statusCode)")])
         }
         return data
     }
@@ -77,7 +77,7 @@ final class SourceStore: ObservableObject {
 
     static func friendlyError(_ error: Error) -> String {
         if let decoding = error as? DecodingError {
-            return "源格式解析失败：\(decoding.localizedDescription)"
+            return String(localized: "源格式解析失败：\(decoding.localizedDescription)")
         }
         return error.localizedDescription
     }
@@ -91,9 +91,9 @@ final class SourceStore: ObservableObject {
 
         var errorDescription: String? {
             switch self {
-            case .invalidURL: return "请输入有效的源地址（https:// 开头）"
-            case .duplicate: return "这个源已经订阅过了"
-            case .fetchFailed(let message): return "拉取失败：\(message)"
+            case .invalidURL: return String(localized: "请输入有效的源地址（https:// 开头）")
+            case .duplicate: return String(localized: "这个源已经订阅过了")
+            case .fetchFailed(let message): return String(localized: "拉取失败：\(message)")
             }
         }
     }
