@@ -73,11 +73,11 @@ jobs:
           body: |
             Unsigned IPA — please sign it with SideStore / LiveContainer / Impactor / Sideloadly etc. before installing.
 
-            Features: subscribe to public IPA sources in AltStore / SideStore format, browse apps grouped by source with collapsible groups, app detail pages, and download IPAs into the Files app. The app UI is available in English and Simplified Chinese, following your system language.
+            Features: subscribe to public IPA sources in AltStore / SideStore format, browse apps grouped by source with collapsible groups, app detail pages, and download IPAs into the Files app. The app UI is available in English and Simplified Chinese — it follows your system language by default and can be switched anytime with the globe button at the top-left of the home screen.
 
             未签名 IPA，请用 SideStore / LiveContainer / Impactor / Sideloadly 等工具自签后安装。
 
-            功能：订阅 AltStore / SideStore 格式的公开 IPA 源、按源分组折叠浏览、应用详情页、把 IPA 下载到「文件」App。界面支持中英文，跟随系统语言。
+            功能：订阅 AltStore / SideStore 格式的公开 IPA 源、按源分组折叠浏览、应用详情页、把 IPA 下载到「文件」App。界面支持中英文，默认跟随系统语言，也可在首页左上角的地球按钮随时切换。
           files: dist/IPASourceBrowser.ipa
           draft: false
           prerelease: false

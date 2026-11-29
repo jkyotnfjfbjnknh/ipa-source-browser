@@ -8,6 +8,13 @@ struct ContentView: View {
     /// action stays on the header row only and never leaks onto app rows.
     @State private var expansion: [String: Bool] = [:]
     @State private var showManage = false
+    /// In-app language override: "" follows the system, otherwise a locale
+    /// identifier ("zh-Hans" / "en") picked from the globe menu.
+    @AppStorage("appLanguageOverride") private var languageOverride = ""
+
+    private var effectiveLocale: Locale {
+        languageOverride.isEmpty ? Locale.current : Locale(identifier: languageOverride)
+    }
 
     var body: some View {
         NavigationStack {
@@ -38,6 +45,18 @@ struct ContentView: View {
             .navigationTitle("IPA 源商店")
             .searchable(text: $searchText, prompt: "搜索应用")
             .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Menu {
+                        Picker("语言", selection: $languageOverride) {
+                            Text("跟随系统").tag("")
+                            Text("简体中文").tag("zh-Hans")
+                            Text("English").tag("en")
+                        }
+                    } label: {
+                        Image(systemName: "globe")
+                    }
+                    .accessibilityLabel("切换语言")
+                }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
                         showManage = true
@@ -51,6 +70,16 @@ struct ContentView: View {
             }
             .refreshable {
                 await store.refreshAll()
+            }
+        }
+        .environment(\.locale, effectiveLocale)
+        .onChange(of: languageOverride) { _, newValue in
+            // Make code-side localized strings (download status, errors)
+            // follow the same choice from the next launch on.
+            if newValue.isEmpty {
+                UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+            } else {
+                UserDefaults.standard.set([newValue], forKey: "AppleLanguages")
             }
         }
     }
@@ -142,6 +171,7 @@ struct ContentView: View {
             var text = String(localized: "\(filteredApps(in: source).count) 个应用")
             if let fetchedAt = loaded.lastFetchedAt {
                 let formatter = DateFormatter()
+                formatter.locale = effectiveLocale
                 formatter.setLocalizedDateFormatFromTemplate("MMMd HH:mm")
                 text += String(localized: " · 缓存于 \(formatter.string(from: fetchedAt))")
             }
